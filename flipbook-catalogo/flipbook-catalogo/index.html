@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c1d20" />
+  <title>Catálogo digital</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="is-loading">
+    <!-- Barra superior -->
+    <header class="topbar" id="topbar">
+      <div class="doc-title" id="docTitle"></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnUpload" type="button" title="Abrir un PDF" aria-label="Abrir un PDF" hidden>
+          <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+        </button>
+        <a class="icon-btn" id="btnDownload" title="Descargar PDF" aria-label="Descargar PDF" hidden download>
+          <svg viewBox="0 0 24 24"><path d="M12 4v12m0 0l-4.5-4.5M12 16l4.5-4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+        </a>
+        <button class="icon-btn" id="btnFullscreen" type="button" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <svg class="ico-enter" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <svg class="ico-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Escenario del libro -->
+    <main class="stage" id="stage">
+      <div class="zoom-layer" id="zoomLayer">
+        <div class="book-host" id="bookHost"></div>
+      </div>
+      <div class="pan-layer" id="panLayer" aria-hidden="true"></div>
+
+      <button class="side-nav side-prev" id="sidePrev" type="button" aria-label="Página anterior">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="side-nav side-next" id="sideNext" type="button" aria-label="Página siguiente">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- Pantalla de carga -->
+      <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text" id="loaderText">Cargando catálogo…</div>
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+
+      <!-- Mensaje de error / estado vacío -->
+      <div class="message" id="message" hidden>
+        <p id="messageText"></p>
+        <button class="pill-btn" id="messageUpload" type="button" hidden>Abrir un PDF</button>
+      </div>
+
+      <div class="drop-hint" id="dropHint">Suelte el PDF para abrirlo</div>
+    </main>
+
+    <!-- Barra inferior -->
+    <footer class="bottombar" id="bottombar">
+      <div class="nav-group">
+        <button class="icon-btn" id="btnFirst" type="button" title="Portada (Inicio)" aria-label="Ir a la portada">
+          <svg viewBox="0 0 24 24"><path d="M18 5l-7 7 7 7M7 5v14"/></svg>
+        </button>
+        <button class="icon-btn" id="btnPrev" type="button" title="Anterior (←)" aria-label="Página anterior">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <label class="page-indicator" title="Ir a página">
+          <input id="pageInput" type="text" inputmode="numeric" autocomplete="off" aria-label="Página actual" />
+          <span class="page-total">/ <span id="pageTotal">–</span></span>
+        </label>
+        <button class="icon-btn" id="btnNext" type="button" title="Siguiente (→)" aria-label="Página siguiente">
+          <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button class="icon-btn" id="btnLast" type="button" title="Contraportada (Fin)" aria-label="Ir a la contraportada">
+          <svg viewBox="0 0 24 24"><path d="M6 5l7 7-7 7M17 5v14"/></svg>
+        </button>
+      </div>
+      <div class="zoom-group">
+        <button class="icon-btn" id="btnZoomOut" type="button" title="Alejar (−)" aria-label="Alejar">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M8 11h6M16 16l4 4"/></svg>
+        </button>
+        <button class="zoom-value" id="zoomValue" type="button" title="Restablecer zoom (0)">100%</button>
+        <button class="icon-btn" id="btnZoomIn" type="button" title="Acercar (+)" aria-label="Acercar">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M8 11h6M11 8v6M16 16l4 4"/></svg>
+        </button>
+      </div>
+    </footer>
+
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden />
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="vendor/page-flip/page-flip.browser.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
